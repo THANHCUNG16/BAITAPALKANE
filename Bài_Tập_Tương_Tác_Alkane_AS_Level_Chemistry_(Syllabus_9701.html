@@ -1,0 +1,2536 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>Luyện tập AS Level Chemistry (9701) — Chủ đề Alkane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --on-tertiary-container: #0e6027;
+      --error: #da1e28;
+      --error-container: #fff1f1;
+      --on-error-container: #a2191f;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #198038;
+      --warning: #b28600;
+      --warning-container: #fcf4d6;
+      --on-warning-container: #634800;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --focus: #0f62fe;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top utility strip */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+
+    .mono-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 24px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .status-pill[data-tone="saved"] {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Header block */
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule);
+    }
+    .hero-title-wrap {
+      max-width: 68ch;
+    }
+    .headline {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .headline strong {
+      font-weight: 600;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons (Carbon square corners) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 40px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-low);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-danger-outline {
+      background-color: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background-color: var(--error-container);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Dashboard Metrics Row */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .metric-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: 2px solid transparent;
+    }
+    .metric-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container-high);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Reference Drawer */
+    .ref-drawer {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: none;
+    }
+    .ref-drawer.is-open {
+      display: block;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .ref-box {
+      background-color: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .ref-box h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .ref-box ul {
+      margin: 0;
+      padding-left: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+    .ref-box li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Tabs navigation */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      border-bottom: var(--rule);
+      gap: 0;
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+    .tab-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn.is-active .tab-count {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Module Panel */
+    .module-section {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .module-section.is-visible {
+      display: flex;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 68ch;
+    }
+
+    /* Question Card */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background-color: var(--surface-container);
+      padding: var(--space-lg);
+      border-left: 3px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .q-card[data-status="correct"] {
+      border-left-color: var(--tertiary);
+    }
+    .q-card[data-status="incorrect"] {
+      border-left-color: var(--error);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-id {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+    .q-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--rule);
+    }
+    .q-status-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+    }
+    .q-status-badge.is-correct {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .q-status-badge.is-incorrect {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .q-body-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .q-body-grid.has-figure {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    @container (max-width: 640px) {
+      .q-body-grid.has-figure {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .q-prompt {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .figure-panel {
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .figure-panel svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+    }
+    .figure-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+    }
+
+    /* MCQ Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid transparent;
+      text-align: left;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      min-width: 22px;
+      color: var(--on-surface-variant);
+      padding-top: 1px;
+    }
+    .option-text {
+      flex: 1;
+      font-size: 0.9375rem;
+    }
+    .option-btn.is-selected-correct {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      border-left-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .option-btn.is-selected-correct .option-key {
+      color: var(--on-tertiary-container);
+    }
+    .option-btn.is-selected-incorrect {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      border-left-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .option-btn.is-selected-incorrect .option-key {
+      color: var(--on-error-container);
+    }
+
+    /* Visual SVG option grid (Part 4B) */
+    .svg-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    @container (max-width: 520px) {
+      .svg-options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .svg-option-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .svg-option-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .svg-option-btn svg {
+      width: 100%;
+      max-height: 120px;
+      height: auto;
+      display: block;
+    }
+    .svg-option-btn.is-selected-correct {
+      background-color: var(--tertiary-container);
+      border-color: var(--tertiary);
+      border-left-color: var(--tertiary);
+    }
+    .svg-option-btn.is-selected-incorrect {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      border-left-color: var(--error);
+    }
+
+    /* Action & Feedback Row */
+    .q-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      border-left: 3px solid var(--outline);
+      background-color: var(--background);
+      display: none;
+    }
+    .feedback-box.is-visible {
+      display: block;
+    }
+    .feedback-box.is-hint {
+      background-color: var(--warning-container);
+      border-left-color: var(--warning);
+      color: var(--on-warning-container);
+    }
+    .feedback-box.is-explain {
+      background-color: var(--background);
+      border-left-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .feedback-box.is-result-ok {
+      background-color: var(--tertiary-container);
+      border-left-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-box.is-result-err {
+      background-color: var(--error-container);
+      border-left-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .feedback-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Cloze Test (Part 2) */
+    .chart-card {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .chart-title {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .chart-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .chart-wrap {
+      min-height: 220px;
+      background-color: var(--background);
+      border: var(--rule);
+      padding: var(--space-sm);
+    }
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cloze-paragraph {
+      font-size: 1rem;
+      line-height: 2.05;
+      color: var(--on-surface);
+      background-color: var(--background);
+      padding: var(--space-md);
+      border: var(--rule);
+    }
+    .cloze-slot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      vertical-align: middle;
+      margin: 2px 4px;
+    }
+    .cloze-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .cloze-select {
+      height: 36px;
+      padding: 0 28px 0 var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 0;
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .cloze-select.is-correct {
+      background-color: var(--tertiary-container);
+      border-bottom-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .cloze-select.is-incorrect {
+      background-color: var(--error-container);
+      border-bottom-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .cloze-mark {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+    .cloze-mark.is-ok { color: var(--tertiary); }
+    .cloze-mark.is-err { color: var(--error); }
+
+    /* IUPAC Text Input Row (Part 4A) */
+    .iupac-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .field-group {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .text-input {
+      height: 40px;
+      width: 100%;
+      padding: 0 var(--space-md);
+      background-color: var(--background);
+      border: 0;
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    .text-input.is-correct {
+      background-color: var(--tertiary-container);
+      border-bottom-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .text-input.is-incorrect {
+      background-color: var(--error-container);
+      border-bottom-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Chemistry formatting helpers */
+    .chem {
+      font-family: var(--font-label);
+      font-size: 0.92em;
+    }
+    .chem sub, .chem sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .q-card {
+        padding: var(--space-md);
+      }
+      .tab-btn {
+        flex: 1 1 48%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <div class="top-bar">
+      <span class="mono-kicker">Cambridge International AS Level Chemistry (9701) &bull; Chương 14.1 &amp; 29.1</span>
+      <span id="save-status" class="status-pill" data-tone="info">Sẵn sàng luyện tập</span>
+    </div>
+
+    <header class="hero-head">
+      <div class="hero-title-wrap">
+        <h1 class="headline">Chuyên đề <strong>Alkane &amp; Dẫn xuất Halogen</strong></h1>
+        <p class="hero-sub">
+          Hệ thống bài tập tương tác 4 phần bám sát đề cương 9701: cấu trúc lai hóa sp<sup>3</sup>, xu hướng tính chất vật lý, cơ chế thế gốc tự do và danh pháp IUPAC. Chấm điểm tức thì, kèm gợi ý và lời giải từng bước.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-secondary" id="toggle-ref-btn" onclick="toggleReferenceDrawer()">
+          Bảng tra nhanh 9701
+        </button>
+        <button type="button" class="btn btn-ghost" onclick="exportProgressReport()">
+          Xuất phiếu điểm (.txt)
+        </button>
+        <button type="button" class="btn btn-danger-outline" id="reset-all-btn" onclick="handleResetAll(this)">
+          Làm lại toàn bộ
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible Quick Reference -->
+    <section id="ref-drawer" class="ref-drawer" aria-label="Bảng tra cứu nhanh kiến thức AS Level">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+        <span class="mono-kicker">Tóm tắt cốt lõi theo Syllabus 9701</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="toggleReferenceDrawer()">Đóng bảng tra</button>
+      </div>
+      <div class="ref-grid">
+        <div class="ref-box">
+          <h3>1. Liên kết &amp; Tính chất Vật lý</h3>
+          <ul>
+            <li>Cấu trúc tứ diện quanh mỗi C lai hóa <strong>sp<sup>3</sup></strong>, góc liên kết <strong>109.5°</strong>.</li>
+            <li>Chỉ có liên kết đơn <strong>&sigma;</strong> (xen phủ trục). C–H hầu như không phân cực (C = 2.5, H = 2.1).</li>
+            <li>Nhiệt độ sôi tăng khi mạch C dài hơn (tăng số e &rarr; tăng lực phân tán London) và giảm khi phân nhánh (giảm diện tích tiếp xúc).</li>
+          </ul>
+        </div>
+        <div class="ref-box">
+          <h3>2. Cơ chế thế gốc tự do (UV)</h3>
+          <ul>
+            <li><strong>Initiation:</strong> Phân cắt đồng ly X–X bằng UV tạo 2 gốc tự do X&bull;.</li>
+            <li><strong>Propagation:</strong> Phân tử + gốc tự do &rarr; phân tử mới + gốc tự do mới (tái sinh X&bull;).</li>
+            <li><strong>Termination:</strong> Hai gốc tự do kết hợp tạo phân tử bền, dừng phản ứng dây chuyền.</li>
+          </ul>
+        </div>
+        <div class="ref-box">
+          <h3>3. Quy tắc gọi tên IUPAC</h3>
+          <ul>
+            <li>Chọn mạch C dài nhất làm mạch chính; đánh số từ đầu sao cho bộ chỉ số nhánh nhỏ nhất.</li>
+            <li>Liệt kê tên các nhóm thế theo <strong>thứ tự bảng chữ cái</strong> (<em>bromo &rarr; chloro &rarr; ethyl &rarr; methyl</em>; bỏ qua tiền tố <em>di, tri</em>).</li>
+            <li>Dấu phẩy (<code>,</code>) giữa các số; dấu gạch nối (<code>-</code>) giữa số và chữ; viết liền tên nhánh cuối với mạch chính.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Scoreboard -->
+    <section class="metrics-grid" aria-label="Bảng điểm tổng hợp">
+      <div class="metric-tile is-primary">
+        <span class="metric-label">Tổng điểm hiện tại</span>
+        <span class="metric-value" id="metric-score">0 / 30</span>
+        <span class="metric-sub" id="metric-percent">Đạt 0% tổng điểm</span>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="metric-progress-bar"></div>
+        </div>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Tiến độ đã làm</span>
+        <span class="metric-value" id="metric-attempted">0 / 30</span>
+        <span class="metric-sub" id="metric-remaining">Còn 30 mục chưa trả lời</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Độ chính xác</span>
+        <span class="metric-value" id="metric-accuracy">--%</span>
+        <span class="metric-sub">Trên tổng số câu đã thử</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Đánh giá năng lực</span>
+        <span class="metric-value" id="metric-grade">Chưa xếp loại</span>
+        <span class="metric-sub" id="metric-grade-note">Hoàn thành tối thiểu 5 mục để xếp hạng</span>
+      </div>
+    </section>
+
+    <!-- Module Switcher Tabs -->
+    <nav class="tabs-bar" aria-label="Chọn phần bài tập">
+      <button type="button" class="tab-btn is-active" id="tab-part1" onclick="switchTab('part1')">
+        <span>1. Lý thuyết Đại cương</span>
+        <span class="tab-count" id="badge-part1">0/6</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-part2" onclick="switchTab('part2')">
+        <span>2. Tính chất Vật lý (Đục lỗ)</span>
+        <span class="tab-count" id="badge-part2">0/10</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-part3" onclick="switchTab('part3')">
+        <span>3. Tính chất Hóa học</span>
+        <span class="tab-count" id="badge-part3">0/7</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-part4" onclick="switchTab('part4')">
+        <span>4. Danh pháp IUPAC</span>
+        <span class="tab-count" id="badge-part4">0/7</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-all" onclick="switchTab('all')">
+        <span>Xem tất cả</span>
+        <span class="tab-count" id="badge-all">30 mục</span>
+      </button>
+    </nav>
+
+    <!-- PART 1: General Theory -->
+    <section id="sec-part1" class="module-section is-visible" aria-labelledby="title-part1">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="title-part1">Phần 1: Trắc nghiệm Lý thuyết Đại cương Alkane</h2>
+          <p class="section-desc">Kiểm tra kiến thức về lai hóa sp<sup>3</sup>, góc liên kết tứ diện 109.5°, bản chất liên kết &sigma; và tính trơ tương đối của liên kết C–H.</p>
+        </div>
+        <span class="mono-kicker" id="summary-part1">0 / 6 câu đúng</span>
+      </div>
+      <div id="container-part1" class="q-list"></div>
+    </section>
+
+    <!-- PART 2: Physical Properties Cloze Test -->
+    <section id="sec-part2" class="module-section" aria-labelledby="title-part2">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="title-part2">Phần 2: Bài tập Đục lỗ (Cloze Test) Tính chất Vật lý</h2>
+          <p class="section-desc">Phân tích bảng số liệu nhiệt độ sôi, chọn từ/cụm từ chính xác để hoàn chỉnh 3 đoạn giải thích quy luật vật lý của alkane. Chấm điểm ngay khi bạn chọn từng ô trống.</p>
+        </div>
+        <span class="mono-kicker" id="summary-part2">0 / 10 ô đúng</span>
+      </div>
+
+      <!-- Data Visualization: Boiling Points -->
+      <div class="chart-card">
+        <h3 class="chart-title">So sánh nhiệt độ sôi của 5 alkane mạch thẳng đầu dãy và đồng phân mạch nhánh của pentane</h3>
+        <div class="chart-unit">ĐƠN VỊ: ĐỘ CELSIUS (°C) Ở ÁP SUẤT CHUẨN &bull; NGUỒN SỐ LIỆU: NORRIS, RYAN &amp; ACASTER (AS LEVEL CHEMISTRY)</div>
+        <div class="chart-wrap" id="bp-chart-container"></div>
+      </div>
+
+      <div id="container-part2" class="q-list"></div>
+    </section>
+
+    <!-- PART 3: Chemical Properties -->
+    <section id="sec-part3" class="module-section" aria-labelledby="title-part3">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="title-part3">Phần 3: Trắc nghiệm Tính chất Hóa học (Dạng bài thi AS Level)</h2>
+          <p class="section-desc">Phân loại phản ứng cháy/crackinh/thế, xác định 3 bước cơ chế thế gốc tự do, sản phẩm chính/phụ và đếm đồng phân thế halogen.</p>
+        </div>
+        <span class="mono-kicker" id="summary-part3">0 / 7 câu đúng</span>
+      </div>
+      <div id="container-part3" class="q-list"></div>
+    </section>
+
+    <!-- PART 4: IUPAC Nomenclature & Skeletal Formulas -->
+    <section id="sec-part4" class="module-section" aria-labelledby="title-part4">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="title-part4">Phần 4: Danh pháp IUPAC &amp; Công thức Khung phân tử</h2>
+          <p class="section-desc">4 câu đọc công thức khung phân tử (Skeletal formula) để gõ tên IUPAC chuẩn và 3 câu chuyển đổi từ tên IUPAC sang công thức khung phân tử.</p>
+        </div>
+        <span class="mono-kicker" id="summary-part4">0 / 7 câu đúng</span>
+      </div>
+      <div id="container-part4" class="q-list"></div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Nguồn nội dung: Cambridge International AS &amp; A Level Chemistry Syllabus 9701 (2025–2027) và giáo trình Norris, Ryan &amp; Acaster.</span>
+      <span>Tiến độ được tự động lưu qua phiên làm việc.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. SVG MOLECULAR & CHART GENERATORS (Token-based, no inline hex)
+    // =========================================================================
+    function svgTetrahedralEthane() {
+      return `
+        <svg viewBox="0 0 280 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô hình tứ diện và liên kết sigma của phân tử ethane">
+          <rect x="0" y="0" width="280" height="185" fill="var(--background)"/>
+          <!-- Sigma overlap cloud between C1 and C2 -->
+          <ellipse cx="140" cy="95" rx="34" ry="13" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <text x="140" y="76" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">σ (sp³–sp³)</text>
+
+          <!-- C1 bonds -->
+          <line x1="92" y1="95" x2="188" y2="95" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <line x1="92" y1="95" x2="62" y2="42" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="92" y1="95" x2="42" y2="112" stroke="var(--on-surface)" stroke-width="2"/>
+          <polygon points="92,95 72,146 82,150" fill="var(--on-surface)"/>
+
+          <!-- C2 bonds -->
+          <line x1="188" y1="95" x2="218" y2="42" stroke="var(--on-surface)" stroke-width="2"/>
+          <line x1="188" y1="95" x2="238" y2="112" stroke="var(--on-surface)" stroke-width="2"/>
+          <polygon points="188,95 208,146 198,150" fill="var(--on-surface)"/>
+
+          <!-- Bond angle arc -->
+          <path d="M 65 82 A 28 28 0 0 1 78 68" fill="none" stroke="var(--data-4)" stroke-width="1.5"/>
+          <text x="45" y="72" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-4)">109.5°</text>
+
+          <!-- Atom labels -->
+          <circle cx="92" cy="95" r="12" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <text x="92" y="99" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">C</text>
+
+          <circle cx="188" cy="95" r="12" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <text x="188" y="99" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface)">C</text>
+
+          <circle cx="62" cy="36" r="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="62" y="40" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">H</text>
+
+          <circle cx="34" cy="114" r="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="34" y="118" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">H</text>
+
+          <circle cx="77" cy="158" r="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="77" y="162" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">H</text>
+
+          <circle cx="218" cy="36" r="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="218" y="40" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">H</text>
+
+          <circle cx="246" cy="114" r="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="246" y="118" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">H</text>
+
+          <circle cx="203" cy="158" r="10" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+          <text x="203" y="162" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">H</text>
+        </svg>
+      `;
+    }
+
+    function svgSigmaOverlap() {
+      return `
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xen phủ trục tạo liên kết sigma">
+          <rect x="0" y="0" width="280" height="140" fill="var(--background)"/>
+          <!-- Internuclear axis -->
+          <line x1="25" y1="72" x2="255" y2="72" stroke="var(--outline)" stroke-width="1" stroke-dasharray="4 3"/>
+          <!-- Left sp3 orbital -->
+          <path d="M 75 72 C 75 56, 52 56, 52 72 C 52 88, 75 88, 75 72 Z" fill="var(--surface-container-high)" stroke="var(--on-surface-variant)" stroke-width="1.2"/>
+          <path d="M 75 72 C 75 36, 155 38, 155 72 C 155 106, 75 108, 75 72 Z" fill="var(--primary-container)" fill-opacity="0.7" stroke="var(--primary)" stroke-width="1.6"/>
+          <!-- Right orbital -->
+          <circle cx="178" cy="72" r="34" fill="var(--tertiary-container)" fill-opacity="0.65" stroke="var(--tertiary)" stroke-width="1.6"/>
+          <!-- Nuclei -->
+          <circle cx="75" cy="72" r="4" fill="var(--on-surface)"/>
+          <circle cx="178" cy="72" r="4" fill="var(--on-surface)"/>
+          <text x="140" y="22" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">Vùng xen phủ trực tiếp dọc trục</text>
+          <text x="75" y="124" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Hạt nhân C</text>
+          <text x="178" y="124" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">Hạt nhân H/C</text>
+        </svg>
+      `;
+    }
+
+    function svg2Methylbutane() {
+      return `
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công thức khung phân tử 2-methylbutane">
+          <rect x="0" y="0" width="280" height="140" fill="var(--background)"/>
+          <!-- Main 4-C chain: (55,85)-(105,55)-(155,85)-(205,55) -->
+          <polyline points="55,85 105,55 155,85 205,55" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- Methyl at C2 (105,55) going up -->
+          <line x1="105" y1="55" x2="105" y2="18" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Position dots for clarity -->
+          <circle cx="55" cy="85" r="3.5" fill="var(--primary)"/>
+          <circle cx="105" cy="55" r="3.5" fill="var(--data-2)"/>
+          <circle cx="105" cy="18" r="3.5" fill="var(--primary)"/>
+          <circle cx="155" cy="85" r="3.5" fill="var(--data-3)"/>
+          <circle cx="205" cy="55" r="3.5" fill="var(--data-4)"/>
+          <text x="55" y="106" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--primary)">CH₃ (a)</text>
+          <text x="128" y="24" text-anchor="start" font-family="var(--font-label)" font-size="11" fill="var(--primary)">CH₃ (a)</text>
+          <text x="105" y="75" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">CH</text>
+          <text x="155" y="106" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-3)">CH₂</text>
+          <text x="205" y="44" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">CH₃</text>
+        </svg>
+      `;
+    }
+
+    // Skeletal formula builders for Part 4
+    function svgSkeletal2Methylpentane() {
+      // 5C zigzag + methyl on C2
+      return `
+        <svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công thức khung phân tử A">
+          <rect x="0" y="0" width="260" height="130" fill="var(--background)"/>
+          <polyline points="35,90 80,62 125,90 170,62 215,90" fill="none" stroke="var(--on-surface)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="80" y1="62" x2="80" y2="22" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function svgSkeletal3Ethyl2Methylpentane() {
+      // 5C zigzag: (35,88)-(80,60)-(125,88)-(170,60)-(215,88)
+      // Methyl up at C2 (80,60)->(80,20)
+      // Ethyl down at C3 (125,88)->(125,118)->(160,132) -> adjust y to fit 145 height
+      return `
+        <svg viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công thức khung phân tử 3-ethyl-2-methylpentane">
+          <rect x="0" y="0" width="260" height="150" fill="var(--background)"/>
+          <polyline points="35,82 80,55 125,82 170,55 215,82" fill="none" stroke="var(--on-surface)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="80" y1="55" x2="80" y2="18" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round"/>
+          <polyline points="125,82 125,116 158,134" fill="none" stroke="var(--on-surface)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function svgSkeletal12Dimethylcyclopentane() {
+      // Pentagon vertices + 2 methyl branches at adjacent vertices (top-right and bottom-right)
+      return `
+        <svg viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công thức khung phân tử vòng 5 cạnh có hai nhánh methyl kề nhau">
+          <rect x="0" y="0" width="240" height="140" fill="var(--background)"/>
+          <polygon points="105,28 148,59 132,110 78,110 62,59" fill="none" stroke="var(--on-surface)" stroke-width="2.6" stroke-linejoin="round"/>
+          <line x1="148" y1="59" x2="188" y2="42" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="132" y1="110" x2="168" y2="128" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function svgSkeletal2Bromo3Methylbutane() {
+      // 4C zigzag: (45,88)-(95,58)-(145,88)-(195,58)
+      // Br up at C2 (95,58)->(95,25)
+      // Methyl down at C3 (145,88)->(145,124)
+      return `
+        <svg viewBox="0 0 250 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công thức khung phân tử dẫn xuất bromo có nhánh methyl">
+          <rect x="0" y="0" width="250" height="145" fill="var(--background)"/>
+          <polyline points="45,88 95,58 145,88 195,58" fill="none" stroke="var(--on-surface)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="95" y1="58" x2="95" y2="28" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="82" y="8" width="26" height="20" fill="var(--background)"/>
+          <text x="95" y="23" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--data-4)">Br</text>
+          <line x1="145" y1="88" x2="145" y2="125" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // Option SVGs for 4.5 (2,2,3-trimethylpentane)
+    function svgOpt223Trimethylpentane() {
+      // Correct: 5C + two methyls at C2 + one methyl at C3
+      return `
+        <svg viewBox="0 0 220 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 2,2,3-trimethylpentane">
+          <polyline points="25,75 65,50 105,75 145,50 185,75" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="65" y1="50" x2="48" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="65" y1="50" x2="82" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="105" y1="75" x2="105" y2="106" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+    function svgOpt233Trimethylpentane() {
+      // Distractor: 1 methyl at C2, 2 methyls at C3
+      return `
+        <svg viewBox="0 0 220 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 2,3,3-trimethylpentane">
+          <polyline points="25,75 65,50 105,75 145,50 185,75" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="65" y1="50" x2="65" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="105" y1="75" x2="88" y2="106" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="105" y1="75" x2="122" y2="106" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+    function svgOpt224Trimethylpentane() {
+      // Distractor: 2 methyls at C2, 1 methyl at C4
+      return `
+        <svg viewBox="0 0 220 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 2,2,4-trimethylpentane">
+          <polyline points="25,75 65,50 105,75 145,50 185,75" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="65" y1="50" x2="48" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="65" y1="50" x2="82" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="145" y1="50" x2="145" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+    function svgOpt223Trimethylbutane() {
+      // Distractor: 4C chain + 3 methyls
+      return `
+        <svg viewBox="0 0 220 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 2,2,3-trimethylbutane">
+          <polyline points="45,75 85,50 125,75 165,50" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="85" y1="50" x2="68" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="85" y1="50" x2="102" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="125" y1="75" x2="125" y2="106" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // Option SVGs for 4.6 (1-chloro-2-methylpropane)
+    function svgOpt1Chloro2Methylpropane() {
+      // 3C propane: (55,75)-(105,48)-(155,75), Cl on C1 (55,75)->(28,58), methyl on C2 (105,48)->(105,16)
+      return `
+        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 1-chloro-2-methylpropane">
+          <polyline points="62,76 110,48 158,76" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="62" y1="76" x2="36" y2="60" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="22" y="62" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">Cl</text>
+          <line x1="110" y1="48" x2="110" y2="16" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+    function svgOpt2Chloro2Methylpropane() {
+      // 3C propane + Cl and methyl both on C2
+      return `
+        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 2-chloro-2-methylpropane">
+          <polyline points="62,76 110,48 158,76" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="110" y1="48" x2="92" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="110" y1="48" x2="128" y2="24" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="136" y="20" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">Cl</text>
+        </svg>
+      `;
+    }
+    function svgOpt2Chlorobutane() {
+      // 4C butane + Cl on C2
+      return `
+        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 2-chlorobutane">
+          <polyline points="42,76 86,50 130,76 174,50" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="86" y1="50" x2="86" y2="22" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="86" y="17" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">Cl</text>
+        </svg>
+      `;
+    }
+    function svgOpt1Chlorobutane() {
+      // 4C butane + Cl on C1
+      return `
+        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 1-chlorobutane">
+          <polyline points="55,76 95,50 135,76 175,50" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="55" y1="76" x2="32" y2="62" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="20" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">Cl</text>
+        </svg>
+      `;
+    }
+
+    // Option SVGs for 4.7 (1-bromo-3-chlorobutane)
+    function svgOpt1Bromo3Chlorobutane() {
+      // 4C: C1(55,76)-C2(95,50)-C3(135,76)-C4(175,50). Br at C1, Cl at C3
+      return `
+        <svg viewBox="0 0 220 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 1-bromo-3-chlorobutane">
+          <polyline points="55,66 95,40 135,66 175,40" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="55" y1="66" x2="30" y2="50" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="18" y="52" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--data-4)">Br</text>
+          <line x1="135" y1="66" x2="135" y2="94" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="135" y="109" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">Cl</text>
+        </svg>
+      `;
+    }
+    function svgOpt1Bromo2Chlorobutane() {
+      return `
+        <svg viewBox="0 0 220 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 1-bromo-2-chlorobutane">
+          <polyline points="55,66 95,40 135,66 175,40" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="55" y1="66" x2="30" y2="50" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="18" y="52" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--data-4)">Br</text>
+          <line x1="95" y1="40" x2="95" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="95" y="14" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">Cl</text>
+        </svg>
+      `;
+    }
+    function svgOpt2Bromo3Chlorobutane() {
+      return `
+        <svg viewBox="0 0 220 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 2-bromo-3-chlorobutane">
+          <polyline points="45,66 88,40 131,66 174,40" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="88" y1="40" x2="88" y2="18" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="88" y="14" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--data-4)">Br</text>
+          <line x1="131" y1="66" x2="131" y2="94" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="131" y="109" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">Cl</text>
+        </svg>
+      `;
+    }
+    function svgOpt4Bromo2Chlorobutane() {
+      // 3-bromo-1-chlorobutane (Br at C3, Cl at C1 -> named 3-bromo-1-chlorobutane)
+      return `
+        <svg viewBox="0 0 220 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cấu trúc 3-bromo-1-chlorobutane">
+          <polyline points="55,66 95,40 135,66 175,40" fill="none" stroke="var(--on-surface)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="55" y1="66" x2="30" y2="50" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="18" y="52" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--tertiary)">Cl</text>
+          <line x1="135" y1="66" x2="135" y2="94" stroke="var(--on-surface)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="135" y="109" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--data-4)">Br</text>
+        </svg>
+      `;
+    }
+
+    function renderBoilingPointChart() {
+      const container = document.getElementById('bp-chart-container');
+      if (!container) return;
+      const items = [
+        { name: `Methane (CH₄)`, val: -164, color: `var(--data-1)` },
+        { name: `Ethane (C₂H₆)`, val: -88, color: `var(--data-1)` },
+        { name: `Propane (C₃H₈)`, val: -42, color: `var(--data-1)` },
+        { name: `Butane (C₄H₁₀)`, val: 0, color: `var(--data-1)` },
+        { name: `Pentane (C₅H₁₂)`, val: 36, color: `var(--data-1)` },
+        { name: `2,2-dimethylpropane`, val: 10, color: `var(--data-2)` }
+      ];
+      // Scale x from -180 to +50 -> width 420 (from x=180 to x=600)
+      const minT = -180;
+      const maxT = 50;
+      const plotX0 = 195;
+      const plotW = 415;
+      function mapX(t) {
+        return plotX0 + ((t - minT) / (maxT - minT)) * plotW;
+      }
+      const zeroX = mapX(0);
+      const ticks = [-160, -120, -80, -40, 0, 40];
+
+      let svg = `<svg viewBox="0 0 660 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ nhiệt độ sôi của alkane">`;
+      // Gridlines & ticks
+      ticks.forEach((t) => {
+        const x = mapX(t);
+        const stroke = t === 0 ? `var(--outline)` : `var(--outline-variant)`;
+        const width = t === 0 ? `1.5` : `1`;
+        svg += `<line x1="${x}" y1="18" x2="${x}" y2="195" stroke="${stroke}" stroke-width="${width}"/>`;
+        svg += `<text x="${x}" y="212" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${t}°C</text>`;
+      });
+
+      items.forEach((item, idx) => {
+        const y = 26 + idx * 28;
+        const barH = 18;
+        const xVal = mapX(item.val);
+        let barX = Math.min(zeroX, xVal);
+        let barW = Math.abs(xVal - zeroX);
+        if (item.val === 0) {
+          barX = zeroX - 2;
+          barW = 4;
+        }
+        const labelX = item.val < 0 ? xVal - 6 : xVal + 6;
+        const anchor = item.val < 0 ? `end` : `start`;
+        svg += `<text x="8" y="${y + 13}" font-family="var(--font-body)" font-size="12" font-weight="500" fill="var(--on-surface)">${item.name}</text>`;
+        svg += `<rect x="${barX}" y="${y}" width="${barW}" height="${barH}" fill="${item.color}"/>`;
+        svg += `<text x="${labelX}" y="${y + 13}" text-anchor="${anchor}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">${item.val}°C</text>`;
+      });
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    // =========================================================================
+    // 2. QUESTION BANK DATA (All backtick template literals for safety)
+    // =========================================================================
+    const PART1_QUESTIONS = [
+      {
+        id: `p1_q1`,
+        code: `CÂU 1.1`,
+        tag: `LAI HÓA SP³ & HÌNH HỌC`,
+        prompt: `Trong phân tử ethane (C<sub>2</sub>H<sub>6</sub>), trạng thái lai hóa của mỗi nguyên tử carbon và góc liên kết H–C–H gần đúng lần lượt là bao nhiêu?`,
+        figureHtml: svgTetrahedralEthane(),
+        figureCaption: `Hình 1.1: Mô hình tứ diện và liên kết σ trong ethane`,
+        options: [
+          { key: `A`, text: `Lai hóa sp<sup>2</sup>; cấu trúc tam giác phẳng với góc liên kết 120°` },
+          { key: `B`, text: `Lai hóa sp<sup>3</sup>; cấu trúc tứ diện với góc liên kết xấp xỉ 109.5°` },
+          { key: `C`, text: `Lai hóa sp; cấu trúc thẳng hàng với góc liên kết 180°` },
+          { key: `D`, text: `Lai hóa sp<sup>3</sup>; cấu trúc tháp tam giác với góc liên kết 107°` }
+        ],
+        correct: `B`,
+        hint: `Đếm tổng số liên kết đơn σ quanh mỗi nguyên tử C trong ethane (có 4 liên kết, không có cặp electron không liên kết). Dùng thuyết đẩy cặp electron lớp vỏ hóa trị (VSEPR).`,
+        explanation: `Mỗi nguyên tử carbon trong ethane dùng 1 orbital 2s và 3 orbital 2p để lai hóa thành 4 orbital sp<sup>3</sup> tương đương (mỗi orbital mang 1/4 tính chất s và 3/4 tính chất p). Bốn cặp electron liên kết đẩy nhau tối đa tạo hình học tứ diện với góc liên kết 109.5°.`
+      },
+      {
+        id: `p1_q2`,
+        code: `CÂU 1.2`,
+        tag: `LIÊN KẾT SIGMA (σ)`,
+        prompt: `Phát biểu nào mô tả chính xác nhất sự hình thành các liên kết cộng hóa trị đơn C–C và C–H trong phân tử alkane theo Syllabus 9701?`,
+        figureHtml: svgSigmaOverlap(),
+        figureCaption: `Hình 1.2: Sự xen phủ trục tạo liên kết σ`,
+        options: [
+          { key: `A`, text: `Hình thành do sự xen phủ bên (sideways overlap) của hai orbital p song song phía trên và phía dưới trục liên kết.` },
+          { key: `B`, text: `Hình thành do sự xen phủ trực tiếp dọc theo trục nối hai hạt nhân (end-on overlap) tạo nên liên kết σ.` },
+          { key: `C`, text: `Mỗi liên kết đơn C–C bao gồm một liên kết σ và một liên kết π yếu hơn.` },
+          { key: `D`, text: `Hình thành do lực hút tĩnh điện giữa cation C<sup>4+</sup> và các anion H<sup>−</sup>.` }
+        ],
+        correct: `B`,
+        hint: `Phân biệt liên kết σ (xen phủ trục trực tiếp giữa hai hạt nhân) với liên kết π (xen phủ bên của orbital p chưa lai hóa).`,
+        explanation: `Theo mục C3.4 Syllabus 9701, liên kết σ (sigma) được tạo thành bởi sự xen phủ trực tiếp (end-on/linear overlap) của các orbital dọc theo trục nối hai nguyên tử liên kết. Alkane chỉ chứa các liên kết σ, giúp các nhóm nguyên tử quay tự do quanh trục liên kết đơn.`
+      },
+      {
+        id: `p1_q3`,
+        code: `CÂU 1.3`,
+        tag: `TÍNH KHÔNG PHÂN CỰC`,
+        prompt: `Vì sao alkane hầu như trơ về mặt hóa học và không phản ứng với các tác nhân phân cực như dung dịch NaOH(aq) hay axit mạnh ở nhiệt độ phòng?`,
+        options: [
+          { key: `A`, text: `Vì phân tử alkane mang điện tích âm toàn phần nên đẩy các ion OH<sup>−</sup>.` },
+          { key: `B`, text: `Vì các liên kết C–C và C–H có năng lượng liên kết cao và hầu như không phân cực (độ âm điện C = 2.5, H = 2.1).` },
+          { key: `C`, text: `Vì alkane là hợp chất ion có mạng tinh thể rất bền vững.` },
+          { key: `D`, text: `Vì nguyên tử carbon trong alkane vẫn còn orbital d trống ngăn cản phản ứng.` }
+        ],
+        correct: `B`,
+        hint: `So sánh độ âm điện giữa C (2.5) và H (2.1). Một tác nhân ái nhân (nucleophile) hoặc ái điện tử (electrophile) cần tâm δ+ hoặc vùng giàu electron để tấn công.`,
+        explanation: `Hiệu độ âm điện giữa C (2.5) và H (2.1) rất nhỏ (0.4), nên liên kết C–H gần như không phân cực. Phân tử alkane không có nguyên tử carbon mang điện tích dương riêng phần (δ+) để thu hút nucleophile, cũng không có vùng mật độ electron cao (như nối đôi C=C) để thu hút electrophile, đồng thời các liên kết σ C–C và C–H rất bền.`
+      },
+      {
+        id: `p1_q4`,
+        code: `CÂU 1.4`,
+        tag: `HYDROCARBON NO & CYCLOALKANE`,
+        prompt: `Cyclohexane (C<sub>6</sub>H<sub>12</sub>) và hexane (C<sub>6</sub>H<sub>14</sub>) đều là hydrocarbon no. Vì sao công thức tổng quát của cycloalkane mạch đơn là C<sub>n</sub>H<sub>2n</sub> thay vì C<sub>n</sub>H<sub>2n+2</sub>?`,
+        options: [
+          { key: `A`, text: `Vì trong phân tử cyclohexane có một liên kết đôi C=C.` },
+          { key: `B`, text: `Vì hai nguyên tử carbon ở hai đầu mạch liên kết với nhau để khép kín thành vòng, làm giảm đi 2 nguyên tử H.` },
+          { key: `C`, text: `Vì các nguyên tử carbon trong vòng sử dụng lai hóa sp<sup>2</sup>.` },
+          { key: `D`, text: `Vì cyclohexane bị mất 2 nguyên tử H do phản ứng tách với nước.` }
+        ],
+        correct: `B`,
+        hint: `Hãy tưởng tượng bẻ cong chuỗi hexane 6 carbon và nối C1 với C6 lại: mỗi nguyên tử C1 và C6 phải bỏ đi 1 liên kết với H để tạo thêm 1 liên kết C–C.`,
+        explanation: `Trong alkane mạch hở (C<sub>n</sub>H<sub>2n+2</sub>), hai đầu mạch gắn thêm tổng cộng 2 nguyên tử H. Khi hai nguyên tử C đầu cuối liên kết trực tiếp tạo vòng (cycloalkane), mỗi nguyên tử C đó mất 1 H nên công thức tổng quát còn C<sub>n</sub>H<sub>2n</sub>. Tất cả các liên kết trong vòng vẫn là liên kết đơn σ.`
+      },
+      {
+        id: `p1_q5`,
+        code: `CÂU 1.5`,
+        tag: `ĐỊNH NGHĨA AS LEVEL`,
+        prompt: `Theo chuẩn chấm điểm kỳ thi Cambridge AS Level (EOCQ), hai ý nào giải thích đầy đủ cho thuật ngữ "hydrocarbon no" (saturated hydrocarbon)?`,
+        options: [
+          { key: `A`, text: `Tan bão hòa hoàn toàn trong nước và có mùi thơm đặc trưng.` },
+          { key: `B`, text: `Hợp chất chỉ chứa hai nguyên tố C và H; trong phân tử chỉ có các liên kết đơn (không có nối đôi hay nối ba).` },
+          { key: `C`, text: `Hợp chất chứa C, H, O và chỉ tham gia phản ứng cộng.` },
+          { key: `D`, text: `Hợp chất có khối lượng phân tử lớn nhất trong dãy đồng đẳng.` }
+        ],
+        correct: `B`,
+        hint: `Tách thành 2 từ khóa riêng biệt: "hydrocarbon" (thành phần nguyên tố) và "no / saturated" (loại liên kết).`,
+        explanation: `Đáp án chuẩn Cambridge cho 2 điểm: (1) Hydrocarbon là hợp chất chỉ cấu tạo từ nguyên tố carbon và hydrogen; (2) Saturated (no) nghĩa là không có liên kết bội (chỉ chứa các liên kết đơn).`
+      },
+      {
+        id: `p1_q6`,
+        code: `CÂU 1.6`,
+        tag: `ĐỒNG PHÂN MẠCH CARBON`,
+        prompt: `Hai chất nào sau đây là đồng phân mạch carbon (chain isomers) của nhau?`,
+        options: [
+          { key: `A`, text: `Pentane và cyclopentane` },
+          { key: `B`, text: `Butane và 2-methylpropane (methylpropane)` },
+          { key: `C`, text: `Ethane và ethene` },
+          { key: `D`, text: `1-chloropropane và 2-chloropropane` }
+        ],
+        correct: `B`,
+        hint: `Đồng phân mạch carbon phải có CÙNG công thức phân tử nhưng khác nhau về sự phân nhánh của khung carbon.`,
+        explanation: `Butane (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>) và methylpropane (CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub>) đều có công thức phân tử C<sub>4</sub>H<sub>10</sub> nhưng khác cấu trúc bộ khung C (mạch thẳng vs mạch nhánh). Pentane (C<sub>5</sub>H<sub>12</sub>) và cyclopentane (C<sub>5</sub>H<sub>10</sub>) khác công thức phân tử; 1-chloropropane và 2-chloropropane là đồng phân vị trí nhóm chức.`
+      }
+    ];
+
+    const PART2_CLOZE_BLOCKS = [
+      {
+        id: `p2_b1`,
+        code: `ĐOẠN 2A`,
+        tag: `XU HƯỚNG NHIỆT ĐỘ SÔI`,
+        title: `Ảnh hưởng của chiều dài mạch Carbon đến nhiệt độ sôi`,
+        segments: [
+          { type: `text`, content: `Khi đi từ methane (−164 °C) đến pentane (+36 °C), số nguyên tử carbon tăng lên làm khối lượng phân tử (M<sub>r</sub>) và tổng số ` },
+          {
+            type: `blank`,
+            key: `b1`,
+            num: 1,
+            correct: `electron`,
+            options: [`electron`, `proton tự do`, `liên kết hydro`, `ion dương`]
+          },
+          { type: `text`, content: ` trong phân tử tăng theo. Điều này khiến lớp vỏ electron dễ bị biến dạng hơn, làm độ lớn của ` },
+          {
+            type: `blank`,
+            key: `b2`,
+            num: 2,
+            correct: `lực phân tán London (van der Waals)`,
+            options: [`lực phân tán London (van der Waals)`, `liên kết cộng hóa trị C–C`, `liên kết hydrogen`, `tương tác lưỡng cực vĩnh cửu`]
+          },
+          { type: `text`, content: ` giữa các phân tử lân cận trở nên ` },
+          {
+            type: `blank`,
+            key: `b3`,
+            num: 3,
+            correct: `mạnh hơn`,
+            options: [`mạnh hơn`, `yếu đi`, `không thay đổi`, `bằng không`]
+          },
+          { type: `text`, content: `. Do đó, cần cung cấp ` },
+          {
+            type: `blank`,
+            key: `b4`,
+            num: 4,
+            correct: `nhiều năng lượng hơn`,
+            options: [`nhiều năng lượng hơn`, `ít năng lượng hơn`, `áp suất thấp hơn`, `ánh sáng tử ngoại`]
+          },
+          { type: `text`, content: ` để thắng các lực liên phân tử khi sôi, dẫn đến nhiệt độ sôi tăng đều.` }
+        ],
+        hint: `Alkane là phân tử không phân cực nên giữa các phân tử chỉ tồn tại một loại lực hút yếu phụ thuộc vào tổng số electron.`,
+        explanation: `Khi mạch carbon kéo dài, tổng số electron tăng lên → lưỡng cực tức thời và lưỡng cực cảm ứng lớn hơn → lực phân tán London (van der Waals) mạnh hơn → cần nhiều nhiệt lượng hơn để tách các phân tử từ pha lỏng sang pha khí.`
+      },
+      {
+        id: `p2_b2`,
+        code: `ĐOẠN 2B`,
+        tag: `ẢNH HƯỞNG PHÂN NHÁNH`,
+        title: `So sánh đồng phân mạch thẳng (Pentane) và mạch nhánh (2,2-dimethylpropane)`,
+        segments: [
+          { type: `text`, content: `Pentane (+36 °C) và 2,2-dimethylpropane (+10 °C) đều có cùng công thức phân tử C<sub>5</sub>H<sub>12</sub> (cùng số electron). Tuy nhiên, phân tử phân nhánh nhiều như 2,2-dimethylpropane có dạng khối ` },
+          {
+            type: `blank`,
+            key: `b5`,
+            num: 5,
+            correct: `gọn hơn (compact)`,
+            options: [`gọn hơn (compact)`, `dài và thẳng hơn`, `phân cực mạnh hơn`, `nặng hơn gấp đôi`]
+          },
+          { type: `text`, content: `, làm giảm đáng kể ` },
+          {
+            type: `blank`,
+            key: `b6`,
+            num: 6,
+            correct: `diện tích bề mặt tiếp xúc`,
+            options: [`diện tích bề mặt tiếp xúc`, `độ bền liên kết C–H`, `khối lượng mol`, `số lượng nguyên tử H`]
+          },
+          { type: `text`, content: ` giữa các phân tử cạnh nhau. Vì số điểm tiếp xúc giảm, lực phân tán London yếu hơn nên nhiệt độ sôi của đồng phân mạch nhánh ` },
+          {
+            type: `blank`,
+            key: `b7`,
+            num: 7,
+            correct: `thấp hơn`,
+            options: [`thấp hơn`, `cao hơn`, `bằng nhau`, `tăng vọt`]
+          },
+          { type: `text`, content: ` so với đồng phân mạch thẳng.` }
+        ],
+        hint: `Hãy hình dung hai thanh dài (pentane) xếp song song chạm nhau dọc toàn bộ chiều dài so với hai khối cầu nhỏ (2,2-dimethylpropane) chỉ chạm tại một điểm.`,
+        explanation: `Theo Hình 4.36 trong giáo trình Cambridge, pentane mạch thẳng có nhiều điểm tiếp xúc dọc theo chiều dài phân tử, còn 2,2-dimethylpropane thu gọn lại như hình cầu nên diện tích tiếp xúc nhỏ hơn, lực van der Waals yếu hơn và dễ bay hơi hơn (sôi ở 10 °C so với 36 °C).`
+      },
+      {
+        id: `p2_b3`,
+        code: `ĐOẠN 2C`,
+        tag: `ĐỘ TAN TRONG DUNG MÔI`,
+        title: `Tính tan trong nước và trong dung môi hữu cơ`,
+        segments: [
+          { type: `text`, content: `Vì các phân tử alkane đều ` },
+          {
+            type: `blank`,
+            key: `b8`,
+            num: 8,
+            correct: `không phân cực`,
+            options: [`không phân cực`, `phân cực mạnh`, `mang điện tích ion`, `chứa nhóm OH`]
+          },
+          { type: `text`, content: `, chúng không thể tạo được ` },
+          {
+            type: `blank`,
+            key: `b9`,
+            num: 9,
+            correct: `liên kết hydrogen`,
+            options: [`liên kết hydrogen`, `liên kết kim loại`, `liên kết đôi C=O`, `lực đẩy tĩnh điện`]
+          },
+          { type: `text`, content: ` với các phân tử nước (H<sub>2</sub>O). Năng lượng giải phóng từ tương tác yếu giữa alkane và nước không đủ để phá vỡ mạng lưới liên kết hydrogen bền chặt trong nước, do đó alkane ` },
+          {
+            type: `blank`,
+            key: `b10`,
+            num: 10,
+            correct: `không tan`,
+            options: [`không tan`, `tan vô hạn`, `điện li hoàn toàn`, `kết tủa trắng`]
+          },
+          { type: `text`, content: ` trong nước (tách lớp), nhưng lại hòa tan tốt trong các dung môi không phân cực như hexane hoặc tetrachloromethane.` }
+        ],
+        hint: `Áp dụng nguyên tắc "chất giống nhau hòa tan nhau" (like dissolves like) và xét lực liên phân tử đặc trưng của H₂O.`,
+        explanation: `Nước là dung môi phân cực mạnh với mạng lưới liên kết hydrogen bền vững. Alkane không phân cực, không có cặp electron tự do hay nguyên tử H mang δ+ để tạo liên kết hydrogen với nước, nên hai chất lỏng không trộn lẫn vào nhau (immiscible).`
+      }
+    ];
+
+    const PART3_QUESTIONS = [
+      {
+        id: `p3_q1`,
+        code: `CÂU 3.1`,
+        tag: `ĐIỀU CHẾ & CRACKINH`,
+        prompt: `Theo Syllabus 9701 (mục 14.1.1), cặp phản ứng và điều kiện nào sau đây được dùng để điều chế alkane?`,
+        options: [
+          { key: `A`, text: `(1) Cộng H<sub>2</sub>(g) vào alkene (xúc tác Pt hoặc Ni, đun nóng) và (2) Crackinh alkane mạch dài (nhiệt độ cao, xúc tác Al<sub>2</sub>O<sub>3</sub>).` },
+          { key: `B`, text: `(1) Đun nóng halogenoalkane với NaOH trong ethanol và (2) Khử nước alcohol bằng H<sub>2</sub>SO<sub>4</sub> đặc.` },
+          { key: `C`, text: `(1) Cho alkene tác dụng với hơi nước (H<sub>3</sub>PO<sub>4</sub>) và (2) Cho alkane cháy trong oxy dư.` },
+          { key: `D`, text: `(1) Thủy phân halogenoalkane trong NaOH(aq) và (2) Oxi hóa alcohol bằng K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>.` }
+        ],
+        correct: `A`,
+        hint: `Hai phản ứng (B) là điều chế alkene; hai phản ứng (A) làm tăng độ no hoặc cắt mạch dầu mỏ nặng thành alkane mạch ngắn hữu ích hơn.`,
+        explanation: `Alkane được tạo thành bằng hai con đường trong đề cương 9701: (a) Hydro hóa alkene bằng khí H<sub>2</sub> với xúc tác Pt hoặc Ni ở nhiệt độ cao; (b) Crackinh (bẻ gãy mạch) phân đoạn dầu mỏ nặng (alkane mạch dài) khi đun nóng với xúc tác Al<sub>2</sub>O<sub>3</sub> (hoặc zeolit) tạo hỗn hợp alkane mạch ngắn làm nhiên liệu và alkene.`
+      },
+      {
+        id: `p3_q2`,
+        code: `CÂU 3.2`,
+        tag: `CHÁY & MÔI TRƯỜNG`,
+        prompt: `Sự cháy không hoàn toàn của alkane trong động cơ đốt trong tạo ra khí độc nào gây ngạt, và bộ chuyển đổi xúc tác (catalytic converter) xử lý khí này cùng oxit nitơ (NO) thành sản phẩm nào?`,
+        options: [
+          { key: `A`, text: `Khí độc CO<sub>2</sub>; được chuyển hóa thành CH<sub>4</sub> và O<sub>2</sub>.` },
+          { key: `B`, text: `Khí độc CO (carbon monoxide); phản ứng trên bề mặt xúc tác tạo thành CO<sub>2</sub> và N<sub>2</sub>.` },
+          { key: `C`, text: `Khí độc SO<sub>2</sub>; được chuyển hóa thành H<sub>2</sub>SO<sub>4</sub>.` },
+          { key: `D`, text: `Khí độc HCl; được chuyển hóa thành Cl<sub>2</sub> và H<sub>2</sub>.` }
+        ],
+        correct: `B`,
+        hint: `Carbon monoxide liên kết bền với hemoglobin thay thế O₂. Bộ chuyển đổi xúc tác khử NO thành khí trơ chiếm 78% khí quyển và oxi hóa CO.`,
+        explanation: `Thiếu O<sub>2</sub> dẫn đến cháy không hoàn toàn tạo CO (cực độc) và hydrocarbon chưa cháy hết. Ngoài ra nhiệt độ cao trong xi-lanh làm N<sub>2</sub> phản ứng với O<sub>2</sub> tạo NO<sub>x</sub>. Bộ chuyển đổi xúc tác xúc tác phản ứng: 2CO + 2NO → 2CO<sub>2</sub> + N<sub>2</sub>, loại bỏ đồng thời hai khí độc.`
+      },
+      {
+        id: `p3_q3`,
+        code: `CÂU 3.3`,
+        tag: `CƠ CHẾ: BƯỚC KHƠI MÀO`,
+        prompt: `Khi chiếu tia tử ngoại (UV) vào hỗn hợp ethane và bromine, bước khơi mào (initiation step) diễn ra như thế nào?`,
+        options: [
+          { key: `A`, text: `C<sub>2</sub>H<sub>6</sub> → C<sub>2</sub>H<sub>5</sub><sup>+</sup> + H<sup>−</sup> (phân cắt dị ly)` },
+          { key: `B`, text: `Br<sub>2</sub> → Br<sup>+</sup> + Br<sup>−</sup> (phân cắt dị ly)` },
+          { key: `C`, text: `Br<sub>2</sub> → 2Br&bull; (phân cắt đồng ly liên kết Br–Br dưới tác dụng tia UV)` },
+          { key: `D`, text: `C<sub>2</sub>H<sub>6</sub> + Br<sub>2</sub> → C<sub>2</sub>H<sub>5</sub>Br + HBr` }
+        ],
+        correct: `C`,
+        hint: `Liên kết halogen–halogen yếu hơn liên kết C–H và C–C; tia UV cung cấp năng lượng tách đôi cặp electron dùng chung đều cho hai nguyên tử.`,
+        explanation: `Trong bước khơi mào (initiation), tia UV phá vỡ liên kết Br–Br theo kiểu phân cắt đồng ly (homolytic fission): mỗi nguyên tử Br nhận 1 electron, sinh ra hai gốc tự do Br&bull; rất hoạt động.`
+      },
+      {
+        id: `p3_q4`,
+        code: `CÂU 3.4`,
+        tag: `CƠ CHẾ: PHÁT TRIỂN MẠCH`,
+        prompt: `Phương trình nào biểu diễn đúng hai bước phát triển mạch (propagation steps) trong phản ứng thế gốc tự do giữa ethane (C<sub>2</sub>H<sub>6</sub>) và chlorine (Cl<sub>2</sub>)?`,
+        options: [
+          { key: `A`, text: `C<sub>2</sub>H<sub>6</sub> + Cl&bull; → C<sub>2</sub>H<sub>5</sub>Cl + H&bull; &nbsp;và&nbsp; H&bull; + Cl<sub>2</sub> → HCl + Cl&bull;` },
+          { key: `B`, text: `C<sub>2</sub>H<sub>6</sub> + Cl&bull; → &bull;C<sub>2</sub>H<sub>5</sub> + HCl &nbsp;và&nbsp; &bull;C<sub>2</sub>H<sub>5</sub> + Cl<sub>2</sub> → C<sub>2</sub>H<sub>5</sub>Cl + Cl&bull;` },
+          { key: `C`, text: `&bull;C<sub>2</sub>H<sub>5</sub> + Cl&bull; → C<sub>2</sub>H<sub>5</sub>Cl &nbsp;và&nbsp; Cl&bull; + Cl&bull; → Cl<sub>2</sub>` },
+          { key: `D`, text: `C<sub>2</sub>H<sub>6</sub> + Cl<sub>2</sub> → 2&bull;C<sub>2</sub>H<sub>5</sub> + 2HCl` }
+        ],
+        correct: `B`,
+        hint: `Cẩn thận bẫy thi AS Level kinh điển: Gốc Cl• luôn tách nguyên tử H để tạo phân tử HCl bền chứ KHÔNG bao giờ đẩy ra gốc tự do H• tự do!`,
+        explanation: `Trong bước phát triển mạch, gốc Cl&bull; lấy 1 H từ ethane tạo phân tử HCl và gốc tự do ethyl (&bull;C<sub>2</sub>H<sub>5</sub>). Sau đó &bull;C<sub>2</sub>H<sub>5</sub> tấn công phân tử Cl<sub>2</sub> tạo sản phẩm C<sub>2</sub>H<sub>5</sub>Cl và tái sinh gốc Cl&bull; để tiếp tục chuỗi phản ứng. Đáp án A sai vì không tạo gốc H&bull;; đáp án C là các bước tắt mạch.`
+      },
+      {
+        id: `p3_q5`,
+        code: `CÂU 3.5`,
+        tag: `CƠ CHẾ: TẮT MẠCH`,
+        prompt: `Khi tiến hành clo hóa khí methane (CH<sub>4</sub>) dưới ánh sáng mặt trời, người ta phát hiện một lượng vết khí ethane (C<sub>2</sub>H<sub>6</sub>) trong hỗn hợp sản phẩm. Phương trình nào giải thích sự tạo thành ethane?`,
+        options: [
+          { key: `A`, text: `CH<sub>4</sub> + CH<sub>4</sub> → C<sub>2</sub>H<sub>6</sub> + H<sub>2</sub> (bước khơi mào)` },
+          { key: `B`, text: `&bull;CH<sub>3</sub> + Cl<sub>2</sub> → C<sub>2</sub>H<sub>6</sub> + Cl&bull; (bước phát triển mạch)` },
+          { key: `C`, text: `&bull;CH<sub>3</sub> + &bull;CH<sub>3</sub> → C<sub>2</sub>H<sub>6</sub> (bước tắt mạch — termination)` },
+          { key: `D`, text: `CH<sub>3</sub>Cl + CH<sub>4</sub> → C<sub>2</sub>H<sub>6</sub> + HCl (bước thế)` }
+        ],
+        correct: `C`,
+        hint: `Từ hai mảnh 1-carbon làm thế nào ghép lại thành phân tử 2-carbon mà không còn gốc tự do nào dư ra?`,
+        explanation: `Trong bước tắt mạch (termination), hai gốc tự do va chạm trực tiếp và ghép đôi hai electron độc thân tạo thành phân tử bền. Hai gốc methyl (&bull;CH<sub>3</sub>) kết hợp với nhau tạo ra ethane (C<sub>2</sub>H<sub>6</sub>), đây là bằng chứng thực nghiệm xác nhận cơ chế gốc tự do.`
+      },
+      {
+        id: `p3_q6`,
+        code: `CÂU 3.6`,
+        tag: `ĐẾM ĐỒNG PHÂN MONOCLO`,
+        prompt: `Khi cho <strong>2-methylbutane</strong> phản ứng với Cl<sub>2</sub> theo tỉ lệ mol 1:1 dưới ánh sáng UV, có tối đa bao nhiêu đồng phân cấu tạo monoclo hóa (C<sub>5</sub>H<sub>11</sub>Cl) khác nhau được tạo thành?`,
+        figureHtml: svg2Methylbutane(),
+        figureCaption: `Hình 3.6: Khung carbon của 2-methylbutane`,
+        options: [
+          { key: `A`, text: `2 đồng phân` },
+          { key: `B`, text: `3 đồng phân` },
+          { key: `C`, text: `4 đồng phân` },
+          { key: `D`, text: `5 đồng phân` }
+        ],
+        correct: `C`,
+        hint: `Hãy kiểm tra tính đối xứng: hai nhóm CH₃ gắn chung vào carbon bậc ba C2 có môi trường hóa học giống hệt nhau (tương đương). Đếm số nhóm H không tương đương còn lại.`,
+        explanation: `Cấu trúc 2-methylbutane: (CH<sub>3</sub>)<sub>2</sub>CH–CH<sub>2</sub>–CH<sub>3</sub>.<br>Hai nhóm –CH<sub>3</sub> gắn vào C2 là tương đương nhau (tính là 1 vị trí). Các vị trí khác nhau có thể thế H bằng Cl gồm: (1) một trong hai nhóm CH<sub>3</sub> ở đầu C2 → <em>1-chloro-2-methylbutane</em>; (2) nguyên tử H ở C2 → <em>2-chloro-2-methylbutane</em>; (3) nhóm CH<sub>2</sub> ở C3 → <em>2-chloro-3-methylbutane</em>; (4) nhóm CH<sub>3</sub> ở C4 → <em>1-chloro-3-methylbutane</em>. Tổng cộng có <strong>4 đồng phân cấu tạo</strong>.`
+      },
+      {
+        id: `p3_q7`,
+        code: `CÂU 3.7`,
+        tag: `SẢN PHẨM CHÍNH & ĐỒNG PHÂN DIHALOGEN`,
+        prompt: `Cho propane (CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub>) tác dụng với Br<sub>2</sub> (tỉ lệ 1:1, UV) thu được sản phẩm monobromo chính là chất nào? Và nếu phản ứng thế tiếp tục tạo hợp chất dibromopropane (C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub>), có tối đa bao nhiêu đồng phân cấu tạo?`,
+        options: [
+          { key: `A`, text: `Sản phẩm chính: 1-bromopropane; tối đa 3 đồng phân C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub>` },
+          { key: `B`, text: `Sản phẩm chính: 2-bromopropane; tối đa 4 đồng phân C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub>` },
+          { key: `C`, text: `Sản phẩm chính: 2-bromopropane; tối đa 3 đồng phân C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub>` },
+          { key: `D`, text: `Sản phẩm chính: 1-bromopropane; tối đa 4 đồng phân C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub>` }
+        ],
+        correct: `B`,
+        hint: `Gốc tự do bậc II (CH₃–CH•–CH₃) bền hơn gốc bậc I (CH₃CH₂CH₂•). Để đếm C₃H₆Br₂, hãy thử đặt 2 nguyên tử Br vào cùng 1 carbon rồi đến khác carbon trên mạch 3C.`,
+        explanation: `1) Phản ứng brom hóa ưu tiên tạo gốc tự do bậc II (CH<sub>3</sub>–&bull;CH–CH<sub>3</sub>) bền hơn nhiều so với gốc bậc I nên <strong>2-bromopropane</strong> là sản phẩm chính (major product), còn 1-bromopropane là sản phẩm phụ.<br>2) Các đồng phân cấu tạo của C<sub>3</sub>H<sub>6</sub>Br<sub>2</sub> gồm <strong>4 chất</strong>: 1,1-dibromopropane; 1,2-dibromopropane; 1,3-dibromopropane; và 2,2-dibromopropane.`
+      }
+    ];
+
+    const PART4_INPUT_QUESTIONS = [
+      {
+        id: `p4_q1`,
+        code: `CÂU 4.1`,
+        tag: `ALKANE MẠCH NHÁNH`,
+        prompt: `Quan sát công thức khung phân tử (Skeletal formula) bên cạnh và nhập tên IUPAC chuẩn xác của alkane này.`,
+        figureHtml: svgSkeletal2Methylpentane(),
+        figureCaption: `Công thức phân tử: C₆H₁₄`,
+        accepted: [`2-methylpentane`],
+        displayAnswer: `2-methylpentane`,
+        diagnose: function(val) {
+          if (val === `4-methylpentane`) {
+            return `Bạn đã đánh số từ đầu xa nhánh hơn! Hãy đánh số từ phía bên trái để nhóm methyl mang chỉ số nhỏ nhất (2 thay vì 4).`;
+          }
+          if (val.includes(`methyl`) && !val.includes(`-`)) {
+            return `Chú ý quy tắc IUPAC: giữa số chỉ vị trí và chữ phải có dấu gạch nối (ví dụ: 2-methylpentane).`;
+          }
+          return ``;
+        },
+        hint: `Đếm số đỉnh (carbon) trên mạch liên tiếp dài nhất (5 C → pentane), sau đó đánh số từ đầu gần nhánh nhất.`,
+        explanation: `Mạch dài nhất gồm 5 nguyên tử carbon (gốc <em>pentane</em>). Đánh số từ trái sang phải (1 → 5) để nhánh methyl nằm ở vị trí C2 (nhỏ hơn so với 4 nếu đánh từ phải sang). Tên IUPAC chuẩn: <strong>2-methylpentane</strong>.`
+      },
+      {
+        id: `p4_q2`,
+        code: `CÂU 4.2`,
+        tag: `NHIỀU NHÓM THẾ (ALPHABET)`,
+        prompt: `Nhập tên IUPAC chuẩn của alkane có hai nhánh khác nhau dưới đây (lưu ý thứ tự bảng chữ cái).`,
+        figureHtml: svgSkeletal3Ethyl2Methylpentane(),
+        figureCaption: `Công thức phân tử: C₈H₁₈`,
+        accepted: [`3-ethyl-2-methylpentane`],
+        displayAnswer: `3-ethyl-2-methylpentane`,
+        diagnose: function(val) {
+          if (val === `2-methyl-3-ethylpentane`) {
+            return `Đánh số đúng (2 và 3), nhưng sai thứ tự liệt kê nhánh! Trong IUPAC, chữ "e" (ethyl) đứng trước chữ "m" (methyl) theo bảng chữ cái.`;
+          }
+          if (val === `3-ethyl-4-methylpentane`) {
+            return `Bạn đã đánh số từ đầu bên phải khiến bộ chỉ số thành (3,4), lớn hơn bộ chỉ số đúng là (2,3).`;
+          }
+          return ``;
+        },
+        hint: `Mạch chính có 5 carbon. Tại C2 có nhánh 1C (methyl) và tại C3 có nhánh 2C (ethyl). Nhớ xếp tên nhánh theo thứ tự A → Z.`,
+        explanation: `Mạch chính dài nhất có 5 carbon (<em>pentane</em>). Đánh số từ trái sang phải cho bộ chỉ số thấp nhất là (2,3) thay vì (3,4). Nhánh gồm <em>methyl</em> (ở C2) và <em>ethyl</em> (ở C3). Xếp theo thứ tự bảng chữ cái (<em>e</em> trước <em>m</em>): <strong>3-ethyl-2-methylpentane</strong>.`
+      },
+      {
+        id: `p4_q3`,
+        code: `CÂU 4.3`,
+        tag: `CYCLOALKANE`,
+        prompt: `Nhập tên IUPAC chuẩn của hợp chất vòng no (cycloalkane) được biểu diễn dưới đây.`,
+        figureHtml: svgSkeletal12Dimethylcyclopentane(),
+        figureCaption: `Công thức phân tử: C₇H₁₄`,
+        accepted: [`1,2-dimethylcyclopentane`],
+        displayAnswer: `1,2-dimethylcyclopentane`,
+        diagnose: function(val) {
+          if (val === `1,5-dimethylcyclopentane`) {
+            return `Với vòng, hãy đánh số đi qua nhánh thứ hai theo chiều ngắn nhất để bộ chỉ số là 1,2 thay vì 1,5.`;
+          }
+          if (val === `1,2-methylcyclopentane`) {
+            return `Có 2 nhóm methyl giống nhau nên phải thêm tiền tố "di" trước tên nhánh: dimethyl.`;
+          }
+          return ``;
+        },
+        hint: `Vòng 5 cạnh là cyclopentane. Có 2 nhóm methyl gắn vào hai đỉnh kề nhau → dùng tiền tố "di" và đánh số (1,2).`,
+        explanation: `Vòng 5 carbon no có tên mạch chính là <em>cyclopentane</em>. Hai nhóm methyl nằm ở hai nguyên tử C kề nhau được đánh số 1 và 2 để bộ chỉ số nhỏ nhất. Giữa hai số dùng dấu phẩy, trước <em>methyl</em> thêm <em>di</em>: <strong>1,2-dimethylcyclopentane</strong>.`
+      },
+      {
+        id: `p4_q4`,
+        code: `CÂU 4.4`,
+        tag: `HALOGENOALKANE`,
+        prompt: `Nhập tên IUPAC chuẩn cho dẫn xuất halogenoalkane bên cạnh (chú ý quy tắc ưu tiên khi bộ chỉ số đối xứng).`,
+        figureHtml: svgSkeletal2Bromo3Methylbutane(),
+        figureCaption: `Công thức phân tử: C₅H₁₁Br`,
+        accepted: [`2-bromo-3-methylbutane`],
+        displayAnswer: `2-bromo-3-methylbutane`,
+        diagnose: function(val) {
+          if (val === `3-bromo-2-methylbutane`) {
+            return `Khoan đã! Nếu đánh từ hai đầu đều ra bộ chỉ số (2,3), quy tắc IUPAC ưu tiên nhóm đứng đầu theo bảng chữ cái ("bromo" trước "methyl") nhận chỉ số nhỏ hơn (2).`;
+          }
+          if (val === `2-bromo-3-methylpentane`) {
+            return `Kiểm tra lại số carbon mạch chính: chỉ có 4 nguyên tử C (butane), nhánh Br không phải là carbon!`;
+          }
+          return ``;
+        },
+        hint: `Mạch chính có 4 carbon (butane). Nhánh Br ở một đầu cho bộ số (2,3), đánh từ đầu kia cũng cho (2,3) → nhóm nào đứng trước theo bảng chữ cái sẽ nhận số 2.`,
+        explanation: `Mạch chính gồm 4 carbon (<em>butane</em>; chú ý đầu nối chữ Br không tính là một carbon). Đánh số từ trái sang cho 2-bromo, 3-methyl; đánh từ phải sang cho 2-methyl, 3-bromo. Khi bộ chỉ số như nhau (2,3), ưu tiên nhóm đứng trước theo bảng chữ cái (<em>bromo</em> trước <em>methyl</em>) mang số nhỏ hơn: <strong>2-bromo-3-methylbutane</strong>.`
+      }
+    ];
+
+    const PART4_VISUAL_QUESTIONS = [
+      {
+        id: `p4_q5`,
+        code: `CÂU 4.5`,
+        tag: `TÊN → KHUNG PHÂN TỬ`,
+        prompt: `Công thức khung phân tử nào dưới đây biểu diễn đúng hợp chất <strong>2,2,3-trimethylpentane</strong>?`,
+        options: [
+          { key: `A`, label: `Cấu trúc A`, svg: svgOpt233Trimethylpentane() },
+          { key: `B`, label: `Cấu trúc B`, svg: svgOpt223Trimethylpentane() },
+          { key: `C`, label: `Cấu trúc C`, svg: svgOpt224Trimethylpentane() },
+          { key: `D`, label: `Cấu trúc D`, svg: svgOpt223Trimethylbutane() }
+        ],
+        correct: `B`,
+        hint: `Tìm hình có mạch chính 5 carbon (4 đoạn gấp khúc nối tiếp), trong đó có 2 nhánh methyl tại vị trí số 2 và 1 nhánh methyl tại vị trí số 3.`,
+        explanation: `Cấu trúc B có mạch chính 5 carbon (<em>pentane</em>), gắn 2 nhánh methyl tại C2 và 1 nhánh methyl tại C3 → <strong>2,2,3-trimethylpentane</strong>.<br>(A là 2,3,3-trimethylpentane; C là 2,2,4-trimethylpentane; D là 2,2,3-trimethylbutane do mạch chính chỉ có 4 C).`
+      },
+      {
+        id: `p4_q6`,
+        code: `CÂU 4.6`,
+        tag: `TÊN → KHUNG PHÂN TỬ`,
+        prompt: `Chọn công thức khung phân tử đúng của <strong>1-chloro-2-methylpropane</strong>.`,
+        options: [
+          { key: `A`, label: `Cấu trúc A`, svg: svgOpt1Chloro2Methylpropane() },
+          { key: `B`, label: `Cấu trúc B`, svg: svgOpt2Chloro2Methylpropane() },
+          { key: `C`, label: `Cấu trúc C`, svg: svgOpt2Chlorobutane() },
+          { key: `D`, label: `Cấu trúc D`, svg: svgOpt1Chlorobutane() }
+        ],
+        correct: `A`,
+        hint: `Mạch chính propane có 3 nguyên tử C; nguyên tử Cl gắn vào C1 (đầu mạch) và nhánh methyl gắn vào C2 (ở giữa).`,
+        explanation: `Cấu trúc A có mạch 3 carbon (<em>propane</em>), nguyên tử Cl gắn ở đầu mạch C1 và một nhánh methyl gắn tại C2 → <strong>1-chloro-2-methylpropane</strong>.<br>(B là 2-chloro-2-methylpropane; C là 2-chlorobutane; D là 1-chlorobutane).`
+      },
+      {
+        id: `p4_q7`,
+        code: `CÂU 4.7`,
+        tag: `TÊN → KHUNG PHÂN TỬ`,
+        prompt: `Chọn công thức khung phân tử đúng của <strong>1-bromo-3-chlorobutane</strong>.`,
+        options: [
+          { key: `A`, label: `Cấu trúc A`, svg: svgOpt1Bromo2Chlorobutane() },
+          { key: `B`, label: `Cấu trúc B`, svg: svgOpt2Bromo3Chlorobutane() },
+          { key: `C`, label: `Cấu trúc C`, svg: svgOpt4Bromo2Chlorobutane() },
+          { key: `D`, label: `Cấu trúc D`, svg: svgOpt1Bromo3Chlorobutane() }
+        ],
+        correct: `D`,
+        hint: `Đánh số từ đầu có nguyên tử Br là C1 trên mạch 4 carbon (butane), đếm đến C3 sẽ thấy nguyên tử Cl.`,
+        explanation: `Cấu trúc D có mạch 4 carbon (<em>butane</em>), nguyên tử Br ở C1 và nguyên tử Cl ở C3 → <strong>1-bromo-3-chlorobutane</strong>.<br>(A là 1-bromo-2-chlorobutane; B là 2-bromo-3-chlorobutane; C là 3-bromo-1-chlorobutane vì đánh số từ đầu có Cl cho bộ số 1,3 thay vì 2,4).`
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activeTab: `part1`,
+      mcqAnswers: {},       // { p1_q1: 'B', ... }
+      clozeAnswers: {},     // { b1: 'electron', ... }
+      iupacInputs: {},      // { p4_q1: '2-methylpentane', ... }
+      hintsOpen: {},        // { p1_q1: true, ... }
+      explainsOpen: {},     // { p1_q1: true, ... }
+      attemptsCount: 0,
+      firstAttemptIds: {}   // track first attempt per item
+    };
+
+    let refOpen = false;
+    let saveTimer = null;
+
+    function setSaveStatus(text, tone) {
+      const el = document.getElementById('save-status');
+      if (!el) return;
+      el.textContent = text;
+      el.setAttribute('data-tone', tone || 'info');
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          setSaveStatus(`Đã lưu tiến độ`, `saved`);
+        } else {
+          setSaveStatus(`Đã cập nhật tiến độ`, `saved`);
+        }
+      } catch (err) {
+        setSaveStatus(`Chưa thể đồng bộ lưu trữ`, `info`);
+      }
+    }
+
+    function schedulePersist() {
+      setSaveStatus(`Đang lưu...`, `info`);
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        persistState();
+      }, 150);
+    }
+
+    function normalizeIupac(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .replace(/\s*,\s*/g, ',')
+        .replace(/\s*-\s*/g, '-');
+    }
+
+    function isIupacCorrect(q, rawVal) {
+      const norm = normalizeIupac(rawVal);
+      if (!norm) return false;
+      return q.accepted.includes(norm);
+    }
+
+    // =========================================================================
+    // 4. RENDER FUNCTIONS
+    // =========================================================================
+    function renderMcqList(containerId, questions) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = questions.map((q) => {
+        const chosen = appState.mcqAnswers[q.id] || '';
+        const isCorrect = chosen === q.correct;
+        const statusAttr = chosen ? (isCorrect ? 'correct' : 'incorrect') : '';
+        const badgeHtml = chosen
+          ? (isCorrect
+              ? `<span class="q-status-badge is-correct">ĐÚNG (+1)</span>`
+              : `<span class="q-status-badge is-incorrect">CHƯA ĐÚNG</span>`)
+          : ``;
+
+        const hasFig = Boolean(q.figureHtml);
+        const optionsHtml = q.options.map((opt) => {
+          let cls = 'option-btn';
+          if (chosen === opt.key) {
+            cls += (opt.key === q.correct) ? ' is-selected-correct' : ' is-selected-incorrect';
+          }
+          return `
+            <button type="button" class="${cls}" onclick="selectMcqOption('${q.id}', '${opt.key}')">
+              <span class="option-key">${opt.key}.</span>
+              <span class="option-text">${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        const feedbackResultHtml = chosen
+          ? (isCorrect
+              ? `<div class="feedback-box is-result-ok is-visible"><span class="feedback-title">Chính xác</span>Bạn đã chọn đúng đáp án <strong>${q.correct}</strong>. ${!appState.explainsOpen[q.id] ? `Bấm "Lời giải chi tiết" để xem phân tích đầy đủ.` : ``}</div>`
+              : `<div class="feedback-box is-result-err is-visible"><span class="feedback-title">Chưa chính xác</span>Đáp án <strong>${chosen}</strong> chưa đúng. Bạn có thể bấm "Gợi ý" hoặc thử chọn lại phương án khác.</div>`)
+          : ``;
+
+        const hintVisible = appState.hintsOpen[q.id] ? 'is-visible' : '';
+        const explainVisible = appState.explainsOpen[q.id] ? 'is-visible' : '';
+
+        return `
+          <article class="q-card" id="card-${q.id}" data-status="${statusAttr}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-id">${q.code}</span>
+                <span class="q-tag">${q.tag}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <div class="q-body-grid ${hasFig ? 'has-figure' : ''}">
+              <div>
+                <p class="q-prompt">${q.prompt}</p>
+                <div class="options-grid" style="margin-top:var(--space-md);">
+                  ${optionsHtml}
+                </div>
+              </div>
+              ${hasFig ? `
+                <div class="figure-panel">
+                  ${q.figureHtml}
+                  <span class="figure-caption">${q.figureCaption || ''}</span>
+                </div>
+              ` : ``}
+            </div>
+            <div class="q-controls">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleHint('${q.id}')">
+                ${appState.hintsOpen[q.id] ? 'Ẩn gợi ý' : 'Gợi ý (Hint)'}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleExplain('${q.id}')">
+                ${appState.explainsOpen[q.id] ? 'Ẩn lời giải' : 'Lời giải chi tiết'}
+              </button>
+            </div>
+            ${feedbackResultHtml}
+            <div class="feedback-box is-hint ${hintVisible}" id="hint-${q.id}">
+              <span class="feedback-title">Gợi ý tư duy</span>
+              ${q.hint}
+            </div>
+            <div class="feedback-box is-explain ${explainVisible}" id="explain-${q.id}">
+              <span class="feedback-title">Lời giải chi tiết (AS Level 9701)</span>
+              ${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPart2Cloze() {
+      const container = document.getElementById('container-part2');
+      if (!container) return;
+
+      container.innerHTML = PART2_CLOZE_BLOCKS.map((blk) => {
+        const blanks = blk.segments.filter((s) => s.type === 'blank');
+        let correctCount = 0;
+        let answeredCount = 0;
+
+        blanks.forEach((b) => {
+          const val = appState.clozeAnswers[b.key] || '';
+          if (val) {
+            answeredCount += 1;
+            if (val === b.correct) correctCount += 1;
+          }
+        });
+
+        let statusAttr = '';
+        if (answeredCount > 0) {
+          statusAttr = (correctCount === blanks.length) ? 'correct' : (answeredCount === blanks.length ? 'incorrect' : '');
+        }
+
+        const badgeHtml = answeredCount > 0
+          ? `<span class="q-status-badge ${correctCount === blanks.length ? 'is-correct' : 'is-incorrect'}">${correctCount} / ${blanks.length} Ô ĐÚNG</span>`
+          : ``;
+
+        const paraHtml = blk.segments.map((seg) => {
+          if (seg.type === 'text') return seg.content;
+          const val = appState.clozeAnswers[seg.key] || '';
+          const isOk = val && val === seg.correct;
+          const isErr = val && val !== seg.correct;
+          const cls = `cloze-select ${isOk ? 'is-correct' : (isErr ? 'is-incorrect' : '')}`;
+          const markHtml = val
+            ? `<span class="cloze-mark ${isOk ? 'is-ok' : 'is-err'}" aria-label="${isOk ? 'Đúng' : 'Sai'}">${isOk ? '✓' : '✕'}</span>`
+            : ``;
+          const opts = [`<option value="">-- Chọn [${seg.num}] --</option>`].concat(
+            seg.options.map((o) => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`)
+          ).join('');
+          return `
+            <span class="cloze-slot">
+              <span class="cloze-num">[${seg.num}]</span>
+              <select class="${cls}" aria-label="Ô trống số ${seg.num}" onchange="selectClozeOption('${seg.key}', this.value)">
+                ${opts}
+              </select>
+              ${markHtml}
+            </span>
+          `;
+        }).join('');
+
+        const hintVisible = appState.hintsOpen[blk.id] ? 'is-visible' : '';
+        const explainVisible = appState.explainsOpen[blk.id] ? 'is-visible' : '';
+
+        return `
+          <article class="q-card" id="card-${blk.id}" data-status="${statusAttr}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-id">${blk.code}</span>
+                <span class="q-tag">${blk.tag}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <p class="q-prompt">${blk.title}</p>
+            <div class="cloze-paragraph">${paraHtml}</div>
+            <div class="q-controls">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleHint('${blk.id}')">
+                ${appState.hintsOpen[blk.id] ? 'Ẩn gợi ý' : 'Gợi ý (Hint)'}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleExplain('${blk.id}')">
+                ${appState.explainsOpen[blk.id] ? 'Ẩn lời giải' : 'Lời giải chi tiết'}
+              </button>
+            </div>
+            <div class="feedback-box is-hint ${hintVisible}" id="hint-${blk.id}">
+              <span class="feedback-title">Gợi ý tư duy</span>
+              ${blk.hint}
+            </div>
+            <div class="feedback-box is-explain ${explainVisible}" id="explain-${blk.id}">
+              <span class="feedback-title">Lời giải chi tiết (AS Level 9701)</span>
+              ${blk.explanation}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderPart4() {
+      const container = document.getElementById('container-part4');
+      if (!container) return;
+
+      const inputCardsHtml = PART4_INPUT_QUESTIONS.map((q) => {
+        const val = appState.iupacInputs[q.id] || '';
+        const hasVal = normalizeIupac(val).length > 0;
+        const ok = hasVal && isIupacCorrect(q, val);
+        const statusAttr = hasVal ? (ok ? 'correct' : 'incorrect') : '';
+        const badgeHtml = hasVal
+          ? (ok
+              ? `<span class="q-status-badge is-correct">ĐÚNG (+1)</span>`
+              : `<span class="q-status-badge is-incorrect">CHƯA ĐÚNG</span>`)
+          : ``;
+
+        let diagMsg = '';
+        if (hasVal && !ok) {
+          const norm = normalizeIupac(val);
+          diagMsg = q.diagnose(norm) || `Tên "${val}" chưa khớp quy tắc IUPAC chuẩn. Kiểm tra lại mạch chính dài nhất, cách đánh số nhỏ nhất và thứ tự bảng chữ cái của các nhánh.`;
+        }
+
+        const feedbackHtml = hasVal
+          ? (ok
+              ? `<div class="feedback-box is-result-ok is-visible"><span class="feedback-title">Chính xác</span>Tên IUPAC chuẩn xác: <strong>${q.displayAnswer}</strong>.</div>`
+              : `<div class="feedback-box is-result-err is-visible"><span class="feedback-title">Chưa chính xác</span>${diagMsg}</div>`)
+          : ``;
+
+        const hintVisible = appState.hintsOpen[q.id] ? 'is-visible' : '';
+        const explainVisible = appState.explainsOpen[q.id] ? 'is-visible' : '';
+
+        return `
+          <article class="q-card" id="card-${q.id}" data-status="${statusAttr}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-id">${q.code}</span>
+                <span class="q-tag">${q.tag}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <div class="q-body-grid has-figure">
+              <div>
+                <p class="q-prompt">${q.prompt}</p>
+                <div class="iupac-input-row" style="margin-top:var(--space-md);">
+                  <div class="field-group">
+                    <label class="field-label" for="input-${q.id}">Tên IUPAC chuẩn (ví dụ: 2-methylbutane)</label>
+                    <input
+                      type="text"
+                      id="input-${q.id}"
+                      class="text-input ${hasVal ? (ok ? 'is-correct' : 'is-incorrect') : ''}"
+                      value="${val.replace(/"/g, '&quot;')}"
+                      placeholder="Nhập tên IUPAC bằng tiếng Anh chuẩn 9701..."
+                      onkeydown="if (event.key === 'Enter') submitIupacInput('${q.id}')"
+                    />
+                  </div>
+                  <button type="button" class="btn btn-primary" onclick="submitIupacInput('${q.id}')">
+                    Kiểm tra
+                  </button>
+                </div>
+              </div>
+              <div class="figure-panel">
+                ${q.figureHtml}
+                <span class="figure-caption">${q.figureCaption}</span>
+              </div>
+            </div>
+            <div class="q-controls">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleHint('${q.id}')">
+                ${appState.hintsOpen[q.id] ? 'Ẩn gợi ý' : 'Gợi ý (Hint)'}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleExplain('${q.id}')">
+                ${appState.explainsOpen[q.id] ? 'Ẩn lời giải' : 'Lời giải chi tiết'}
+              </button>
+            </div>
+            ${feedbackHtml}
+            <div class="feedback-box is-hint ${hintVisible}" id="hint-${q.id}">
+              <span class="feedback-title">Gợi ý tư duy</span>
+              ${q.hint}
+            </div>
+            <div class="feedback-box is-explain ${explainVisible}" id="explain-${q.id}">
+              <span class="feedback-title">Lời giải chi tiết (AS Level 9701)</span>
+              ${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const visualCardsHtml = PART4_VISUAL_QUESTIONS.map((q) => {
+        const chosen = appState.mcqAnswers[q.id] || '';
+        const isCorrect = chosen === q.correct;
+        const statusAttr = chosen ? (isCorrect ? 'correct' : 'incorrect') : '';
+        const badgeHtml = chosen
+          ? (isCorrect
+              ? `<span class="q-status-badge is-correct">ĐÚNG (+1)</span>`
+              : `<span class="q-status-badge is-incorrect">CHƯA ĐÚNG</span>`)
+          : ``;
+
+        const svgOptsHtml = q.options.map((opt) => {
+          let cls = 'svg-option-btn';
+          if (chosen === opt.key) {
+            cls += (opt.key === q.correct) ? ' is-selected-correct' : ' is-selected-incorrect';
+          }
+          return `
+            <button type="button" class="${cls}" onclick="selectMcqOption('${q.id}', '${opt.key}')">
+              <span class="option-key">${opt.key}. ${opt.label}</span>
+              ${opt.svg}
+            </button>
+          `;
+        }).join('');
+
+        const feedbackResultHtml = chosen
+          ? (isCorrect
+              ? `<div class="feedback-box is-result-ok is-visible"><span class="feedback-title">Chính xác</span>Đáp án <strong>${q.correct}</strong> biểu diễn đúng công thức khung phân tử theo tên IUPAC đã cho.</div>`
+              : `<div class="feedback-box is-result-err is-visible"><span class="feedback-title">Chưa chính xác</span>Cấu trúc <strong>${chosen}</strong> chưa đúng với tên gọi. Hãy đếm lại mạch chính hoặc kiểm tra vị trí nhóm thế.</div>`)
+          : ``;
+
+        const hintVisible = appState.hintsOpen[q.id] ? 'is-visible' : '';
+        const explainVisible = appState.explainsOpen[q.id] ? 'is-visible' : '';
+
+        return `
+          <article class="q-card" id="card-${q.id}" data-status="${statusAttr}">
+            <div class="q-header">
+              <div class="q-meta">
+                <span class="q-id">${q.code}</span>
+                <span class="q-tag">${q.tag}</span>
+              </div>
+              ${badgeHtml}
+            </div>
+            <p class="q-prompt">${q.prompt}</p>
+            <div class="svg-options-grid">
+              ${svgOptsHtml}
+            </div>
+            <div class="q-controls">
+              <button type="button" class="btn btn-ghost btn-sm" onclick="toggleHint('${q.id}')">
+                ${appState.hintsOpen[q.id] ? 'Ẩn gợi ý' : 'Gợi ý (Hint)'}
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleExplain('${q.id}')">
+                ${appState.explainsOpen[q.id] ? 'Ẩn lời giải' : 'Lời giải chi tiết'}
+              </button>
+            </div>
+            ${feedbackResultHtml}
+            <div class="feedback-box is-hint ${hintVisible}" id="hint-${q.id}">
+              <span class="feedback-title">Gợi ý tư duy</span>
+              ${q.hint}
+            </div>
+            <div class="feedback-box is-explain ${explainVisible}" id="explain-${q.id}">
+              <span class="feedback-title">Lời giải chi tiết (AS Level 9701)</span>
+              ${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = inputCardsHtml + visualCardsHtml;
+    }
+
+    function computeScores() {
+      let p1Score = 0, p1Done = 0;
+      PART1_QUESTIONS.forEach((q) => {
+        const ans = appState.mcqAnswers[q.id];
+        if (ans) {
+          p1Done += 1;
+          if (ans === q.correct) p1Score += 1;
+        }
+      });
+
+      let p2Score = 0, p2Done = 0;
+      PART2_CLOZE_BLOCKS.forEach((blk) => {
+        blk.segments.forEach((seg) => {
+          if (seg.type === 'blank') {
+            const val = appState.clozeAnswers[seg.key];
+            if (val) {
+              p2Done += 1;
+              if (val === seg.correct) p2Score += 1;
+            }
+          }
+        });
+      });
+
+      let p3Score = 0, p3Done = 0;
+      PART3_QUESTIONS.forEach((q) => {
+        const ans = appState.mcqAnswers[q.id];
+        if (ans) {
+          p3Done += 1;
+          if (ans === q.correct) p3Score += 1;
+        }
+      });
+
+      let p4Score = 0, p4Done = 0;
+      PART4_INPUT_QUESTIONS.forEach((q) => {
+        const val = appState.iupacInputs[q.id];
+        if (val && normalizeIupac(val).length > 0) {
+          p4Done += 1;
+          if (isIupacCorrect(q, val)) p4Score += 1;
+        }
+      });
+      PART4_VISUAL_QUESTIONS.forEach((q) => {
+        const ans = appState.mcqAnswers[q.id];
+        if (ans) {
+          p4Done += 1;
+          if (ans === q.correct) p4Score += 1;
+        }
+      });
+
+      const totalMax = 30;
+      const totalScore = p1Score + p2Score + p3Score + p4Score;
+      const totalDone = p1Done + p2Done + p3Done + p4Done;
+
+      return {
+        p1Score, p1Done, p1Max: 6,
+        p2Score, p2Done, p2Max: 10,
+        p3Score, p3Done, p3Max: 7,
+        p4Score, p4Done, p4Max: 7,
+        totalScore, totalDone, totalMax
+      };
+    }
+
+    function updateDashboardMetrics() {
+      const s = computeScores();
+      const pct = Math.round((s.totalScore / s.totalMax) * 100);
+      const acc = s.totalDone > 0 ? Math.round((s.totalScore / s.totalDone) * 100) : null;
+
+      const elScore = document.getElementById('metric-score');
+      const elPct = document.getElementById('metric-percent');
+      const elBar = document.getElementById('metric-progress-bar');
+      const elAtt = document.getElementById('metric-attempted');
+      const elRem = document.getElementById('metric-remaining');
+      const elAcc = document.getElementById('metric-accuracy');
+      const elGrade = document.getElementById('metric-grade');
+      const elGradeNote = document.getElementById('metric-grade-note');
+
+      if (elScore) elScore.textContent = `${s.totalScore} / ${s.totalMax}`;
+      if (elPct) elPct.textContent = `Đạt ${pct}% tổng điểm`;
+      if (elBar) elBar.style.width = `${pct}%`;
+      if (elAtt) elAtt.textContent = `${s.totalDone} / ${s.totalMax}`;
+      if (elRem) elRem.textContent = `Còn ${s.totalMax - s.totalDone} mục chưa trả lời`;
+      if (elAcc) elAcc.textContent = acc !== null ? `${acc}%` : `--%`;
+
+      if (elGrade && elGradeNote) {
+        if (s.totalDone < 5) {
+          elGrade.textContent = `Chưa xếp loại`;
+          elGradeNote.textContent = `Hoàn thành tối thiểu 5 mục để xếp hạng`;
+        } else if (acc >= 85) {
+          elGrade.textContent = `Grade A (9701)`;
+          elGradeNote.textContent = `Nắm vững lý thuyết, cơ chế và danh pháp`;
+        } else if (acc >= 70) {
+          elGrade.textContent = `Grade B`;
+          elGradeNote.textContent = `Khá tốt — rà lại các câu sai bằng lời giải`;
+        } else if (acc >= 50) {
+          elGrade.textContent = `Grade C`;
+          elGradeNote.textContent = `Cần ôn lại bảng tra nhanh 9701`;
+        } else {
+          elGrade.textContent = `Cần củng cố`;
+          elGradeNote.textContent = `Đọc gợi ý từng câu trước khi chọn lại`;
+        }
+      }
+
+      const b1 = document.getElementById('badge-part1');
+      const b2 = document.getElementById('badge-part2');
+      const b3 = document.getElementById('badge-part3');
+      const b4 = document.getElementById('badge-part4');
+      const s1 = document.getElementById('summary-part1');
+      const s2 = document.getElementById('summary-part2');
+      const s3 = document.getElementById('summary-part3');
+      const s4 = document.getElementById('summary-part4');
+
+      if (b1) b1.textContent = `${s.p1Score}/${s.p1Max}`;
+      if (b2) b2.textContent = `${s.p2Score}/${s.p2Max}`;
+      if (b3) b3.textContent = `${s.p3Score}/${s.p3Max}`;
+      if (b4) b4.textContent = `${s.p4Score}/${s.p4Max}`;
+      if (s1) s1.textContent = `${s.p1Score} / ${s.p1Max} câu đúng`;
+      if (s2) s2.textContent = `${s.p2Score} / ${s.p2Max} ô đúng`;
+      if (s3) s3.textContent = `${s.p3Score} / ${s.p3Max} câu đúng`;
+      if (s4) s4.textContent = `${s.p4Score} / ${s.p4Max} câu đúng`;
+    }
+
+    function renderAll() {
+      renderMcqList('container-part1', PART1_QUESTIONS);
+      renderPart2Cloze();
+      renderMcqList('container-part3', PART3_QUESTIONS);
+      renderPart4();
+      updateDashboardMetrics();
+      applyActiveTab();
+    }
+
+    function applyActiveTab() {
+      const tabs = ['part1', 'part2', 'part3', 'part4', 'all'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (btn) btn.classList.toggle('is-active', appState.activeTab === t);
+      });
+
+      const sections = ['part1', 'part2', 'part3', 'part4'];
+      sections.forEach((sec) => {
+        const el = document.getElementById(`sec-${sec}`);
+        if (!el) return;
+        const show = appState.activeTab === 'all' || appState.activeTab === sec;
+        el.classList.toggle('is-visible', show);
+      });
+    }
+
+    // =========================================================================
+    // 5. HOISTED EVENT HANDLERS
+    // =========================================================================
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      applyActiveTab();
+      schedulePersist();
+    }
+
+    function toggleReferenceDrawer() {
+      refOpen = !refOpen;
+      const drawer = document.getElementById('ref-drawer');
+      const btn = document.getElementById('toggle-ref-btn');
+      if (drawer) drawer.classList.toggle('is-open', refOpen);
+      if (btn) btn.textContent = refOpen ? `Ẩn bảng tra 9701` : `Bảng tra nhanh 9701`;
+    }
+
+    function selectMcqOption(qId, optionKey) {
+      appState.mcqAnswers[qId] = optionKey;
+      if (!appState.firstAttemptIds[qId]) {
+        appState.firstAttemptIds[qId] = true;
+        appState.attemptsCount += 1;
+      }
+      renderMcqList('container-part1', PART1_QUESTIONS);
+      renderMcqList('container-part3', PART3_QUESTIONS);
+      renderPart4();
+      updateDashboardMetrics();
+      schedulePersist();
+    }
+
+    function selectClozeOption(blankKey, value) {
+      if (value) {
+        appState.clozeAnswers[blankKey] = value;
+      } else {
+        delete appState.clozeAnswers[blankKey];
+      }
+      renderPart2Cloze();
+      updateDashboardMetrics();
+      schedulePersist();
+    }
+
+    function submitIupacInput(qId) {
+      const inputEl = document.getElementById(`input-${qId}`);
+      if (!inputEl) return;
+      appState.iupacInputs[qId] = inputEl.value;
+      renderPart4();
+      updateDashboardMetrics();
+      schedulePersist();
+    }
+
+    function toggleHint(id) {
+      appState.hintsOpen[id] = !appState.hintsOpen[id];
+      const hintBox = document.getElementById(`hint-${id}`);
+      if (hintBox) {
+        hintBox.classList.toggle('is-visible', Boolean(appState.hintsOpen[id]));
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function toggleExplain(id) {
+      appState.explainsOpen[id] = !appState.explainsOpen[id];
+      const expBox = document.getElementById(`explain-${id}`);
+      if (expBox) {
+        expBox.classList.toggle('is-visible', Boolean(appState.explainsOpen[id]));
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Bấm lần nữa để xóa điểm`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `Làm lại toàn bộ`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Làm lại toàn bộ`;
+      appState = {
+        activeTab: appState.activeTab || `part1`,
+        mcqAnswers: {},
+        clozeAnswers: {},
+        iupacInputs: {},
+        hintsOpen: {},
+        explainsOpen: {},
+        attemptsCount: 0,
+        firstAttemptIds: {}
+      };
+      renderAll();
+      schedulePersist();
+    }
+
+    function exportProgressReport() {
+      const s = computeScores();
+      const lines = [
+        `BÁO CÁO KẾT QUẢ LUYỆN TẬP AS LEVEL CHEMISTRY (9701) — CHỦ ĐỀ ALKANE`,
+        `====================================================================`,
+        `Tổng điểm: ${s.totalScore} / ${s.totalMax} (${Math.round((s.totalScore / s.totalMax) * 100)}%)`,
+        `Số mục đã làm: ${s.totalDone} / ${s.totalMax}`,
+        `- Phần 1 (Lý thuyết Đại cương): ${s.p1Score} / ${s.p1Max}`,
+        `- Phần 2 (Tính chất Vật lý - Đục lỗ): ${s.p2Score} / ${s.p2Max}`,
+        `- Phần 3 (Tính chất Hóa học): ${s.p3Score} / ${s.p3Max}`,
+        `- Phần 4 (Danh pháp IUPAC & Công thức): ${s.p4Score} / ${s.p4Max}`,
+        ``,
+        `Chi tiết Phần 4 (Tên IUPAC đã nhập):`
+      ];
+      PART4_INPUT_QUESTIONS.forEach((q) => {
+        const val = appState.iupacInputs[q.id] || `(chưa nhập)`;
+        const ok = isIupacCorrect(q, val) ? `ĐÚNG` : `CHƯA ĐÚNG`;
+        lines.push(`* ${q.code}: Bạn nhập "${val}" | Đáp án chuẩn: "${q.displayAnswer}" -> ${ok}`);
+      });
+      const content = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ket-qua-alkane-9701.txt`
+        });
+        setSaveStatus(`Đã xuất phiếu điểm`, `saved`);
+      } else {
+        setSaveStatus(`Sẵn sàng xuất trong Notebook`, `info`);
+      }
+    }
+
+    // =========================================================================
+    // 6. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      renderBoilingPointChart();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              activeTab: saved.activeTab || `part1`,
+              mcqAnswers: saved.mcqAnswers || {},
+              clozeAnswers: saved.clozeAnswers || {},
+              iupacInputs: saved.iupacInputs || {},
+              hintsOpen: saved.hintsOpen || {},
+              explainsOpen: saved.explainsOpen || {},
+              attemptsCount: saved.attemptsCount || 0,
+              firstAttemptIds: saved.firstAttemptIds || {}
+            };
+            setSaveStatus(`Đã khôi phục tiến độ trước đó`, `saved`);
+          }
+        }
+      } catch (err) {
+        setSaveStatus(`Bắt đầu phiên mới`, `info`);
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
